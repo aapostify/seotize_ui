@@ -173,7 +173,88 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
     background:linear-gradient(135deg,var(--primary),var(--accent));
     box-shadow:0 10px 15px rgba(37,99,235,.3)
 }
-.hero img{width:100%;border-radius:12px;box-shadow:0 20px 25px rgba(0,0,0,.1)}
+/* Hero visual (GSAP scene) */
+.hero-visual{position:relative;width:100%;max-width:540px;height:460px;margin:0 auto;perspective:1200px}
+.hv-glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hv-glow-1{width:300px;height:300px;background:var(--success);opacity:.35;top:4%;left:2%}
+.hv-glow-2{width:260px;height:260px;background:var(--primary);opacity:.25;bottom:0;right:0}
+.hv-chip{
+    position:absolute;z-index:1;width:46px;height:46px;border-radius:14px;
+    background:var(--card-bg);border:1px solid var(--border);
+    box-shadow:0 12px 24px -8px rgba(15,23,42,.2);
+    display:flex;align-items:center;justify-content:center;font-size:1.35rem
+}
+.hv-chip-sm{width:36px;height:36px;border-radius:11px;font-size:1rem}
+.hv-stage{position:absolute;inset:0;z-index:2;transform-style:preserve-3d}
+.hv-browser{
+    position:absolute;top:24px;left:0;width:86%;overflow:hidden;
+    background:var(--card-bg);border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 30px 60px -18px rgba(15,23,42,.28)
+}
+.hv-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg-light)}
+.hv-bar i{width:10px;height:10px;border-radius:50%;background:#f87171}
+.hv-bar i:nth-child(2){background:#fbbf24}
+.hv-bar i:nth-child(3){background:#34d399}
+.hv-url{
+    margin-left:10px;flex:1;height:22px;padding:0 10px;border-radius:6px;
+    background:var(--bg);border:1px solid var(--border);
+    font-size:.7rem;color:var(--text-muted);display:flex;align-items:center
+}
+.hv-search{
+    margin:16px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:10px;
+    border:1.5px solid var(--border);border-radius:999px;color:var(--text-muted);
+    font-size:.95rem;transition:border-color .3s ease,box-shadow .3s ease
+}
+.hv-search.focus{border-color:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,.15)}
+.hv-query{color:var(--text);font-weight:500;white-space:nowrap;overflow:hidden}
+.hv-caret{width:2px;height:18px;margin-left:-8px;background:var(--success);flex:none}
+.hv-results{position:relative;height:200px;margin:0 16px 16px}
+.hv-ranks{position:absolute;left:0;top:0;width:30px}
+.hv-ranks b{display:flex;align-items:center;height:50px;font-size:.72rem;font-weight:800;color:var(--text-muted)}
+.hv-ranks b:first-child{color:var(--success)}
+.hv-row{
+    position:absolute;top:0;left:34px;right:0;height:42px;padding:0 12px;
+    display:flex;align-items:center;gap:10px;
+    background:var(--bg-light);border:1px solid transparent;border-radius:10px
+}
+.hv-fav{width:22px;height:22px;flex:none;border-radius:6px;background:var(--border)}
+.hv-lines{flex:1;display:flex;flex-direction:column;gap:6px}
+.hv-lines span{display:block;height:6px;border-radius:3px;background:var(--border)}
+.hv-lines span:first-child{width:62%;height:7px}
+.hv-lines span:last-child{width:88%;opacity:.6}
+.hv-target{background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(37,99,235,.08));border-color:rgba(16,185,129,.55)}
+.hv-target .hv-fav{background:linear-gradient(135deg,var(--success),var(--primary))}
+.hv-target .hv-lines span:first-child{background:var(--success)}
+.hv-up{font-size:.7rem;font-weight:800;color:var(--success);white-space:nowrap}
+.hv-wallet{
+    position:absolute;right:0;bottom:8px;width:58%;padding:18px;z-index:3;
+    background:linear-gradient(145deg,#0f172a,#1e293b);color:#fff;
+    border:1px solid rgba(255,255,255,.08);border-radius:18px;
+    box-shadow:0 30px 60px -12px rgba(5,150,105,.45)
+}
+.hv-wallet-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.72rem;color:rgba(255,255,255,.6)}
+.hv-badge{background:rgba(16,185,129,.18);color:#34d399;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.hv-balance{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.hv-progress{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.hv-progress-fill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#10b981,#34d399)}
+.hv-wallet-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.75rem;color:rgba(255,255,255,.65)}
+.hv-withdraw{padding:6px 12px;border-radius:8px;font-weight:700;background:rgba(255,255,255,.08);color:rgba(255,255,255,.35);transition:background .3s ease,color .3s ease}
+.hv-withdraw.ready{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.hv-cursor{position:absolute;top:0;left:0;z-index:8;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.hv-ripple{position:absolute;top:0;left:0;z-index:7;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--success);opacity:0;pointer-events:none}
+.hv-reward{
+    position:absolute;top:0;left:0;z-index:9;padding:6px 12px;border-radius:999px;
+    background:linear-gradient(135deg,var(--success),var(--secondary));color:#fff;
+    font-size:.8rem;font-weight:700;white-space:nowrap;opacity:0;
+    box-shadow:0 10px 20px -6px rgba(16,185,129,.6);pointer-events:none
+}
+.hv-coin{
+    position:absolute;top:0;left:0;z-index:9;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fef3c7,#f59e0b 70%);
+    box-shadow:0 0 0 2px rgba(245,158,11,.35);color:#92400e;
+    font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:none
+}
+.hv-confetti{position:absolute;top:0;left:0;z-index:9;font-size:1.2rem;pointer-events:none}
 
 /* Stats Bar */
 .stats-bar{
@@ -397,6 +478,14 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
     .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
     .cta-buttons{flex-direction:column;align-items:center}
     .stats-bar{flex-direction:column;gap:1rem;padding:1rem}
+    .hero{height:auto;min-height:100vh;padding:7rem 1rem 2rem;flex-direction:column}
+    .hero .stats-bar{position:static;transform:none;margin-top:2rem;border-radius:16px}
+    .hero-visual{height:440px;max-width:420px}
+    .hv-browser{width:94%;top:16px}
+    .hv-wallet{width:72%;padding:14px;bottom:0}
+    .hv-balance{font-size:1.6rem}
+    .hv-chip{width:38px;height:38px;font-size:1.1rem;border-radius:12px}
+    .hv-chip-sm{width:30px;height:30px;font-size:.85rem}
 
     /* Mobile ordering */
     .hero-container > div:first-child{order:2}
@@ -453,7 +542,43 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
                 <a href="#how-it-works" class="cta secondary">Learn How</a>
             </div>
             <div>
-                <img src="https://media.giphy.com/media/l0MYunAI4j10uWbFm/giphy.gif" alt="Earning Money Online" class="floating">
+                <div class="hero-visual" id="heroVisual" role="img" aria-label="Animation: a partner searches a keyword, the client's site climbs to rank #1, and each completed task fills the partner balance up to the $10 minimum withdrawal">
+                    <div class="hv-glow hv-glow-1"></div>
+                    <div class="hv-glow hv-glow-2"></div>
+                    <span class="hv-chip" style="top:2%;right:6%">💳</span>
+                    <span class="hv-chip" style="top:46%;right:-2%">₿</span>
+                    <span class="hv-chip" style="bottom:4%;left:4%">🎁</span>
+                    <span class="hv-chip" style="top:-2%;left:38%">🏦</span>
+                    <span class="hv-chip hv-chip-sm" style="bottom:2%;left:28%">💎</span>
+
+                    <div class="hv-stage" id="hvStage">
+                        <div class="hv-browser">
+                            <div class="hv-bar"><i></i><i></i><i></i><span class="hv-url">🔒 google.com/search</span></div>
+                            <div class="hv-search" id="hvSearch">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                                <span class="hv-query" id="hvQuery"></span><span class="hv-caret" id="hvCaret"></span>
+                            </div>
+                            <div class="hv-results">
+                                <div class="hv-ranks"><b>#1</b><b>#2</b><b>#3</b><b>#4</b></div>
+                                <div class="hv-row"><span class="hv-fav"></span><span class="hv-lines"><span></span><span></span></span></div>
+                                <div class="hv-row"><span class="hv-fav"></span><span class="hv-lines"><span></span><span></span></span></div>
+                                <div class="hv-row"><span class="hv-fav"></span><span class="hv-lines"><span></span><span></span></span></div>
+                                <div class="hv-row hv-target" id="hvTarget"><span class="hv-fav"></span><span class="hv-lines"><span></span><span></span></span><span class="hv-up" id="hvUp">▲ +3</span></div>
+                            </div>
+                        </div>
+
+                        <div class="hv-wallet" id="hvWallet">
+                            <div class="hv-wallet-top"><span>Partner balance</span><span class="hv-badge">Min. withdraw $10</span></div>
+                            <div class="hv-balance">$<span id="hvBalance">0.00</span></div>
+                            <div class="hv-progress"><div class="hv-progress-fill" id="hvFill"></div></div>
+                            <div class="hv-wallet-foot"><span id="hvRemain">$10.00 to go</span><span class="hv-withdraw" id="hvWithdraw">Withdraw</span></div>
+                        </div>
+
+                        <div class="hv-ripple" id="hvRipple"></div>
+                        <div class="hv-reward" id="hvReward">✓ Task done +$2.50</div>
+                        <svg class="hv-cursor" id="hvCursor" width="26" height="26" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 6.9z" fill="#0f172a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -503,8 +628,8 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
                     <div class="step-number">3</div>
                     <div class="step-icon">💳</div>
                     <h3>Get Paid Instantly</h3>
-                    <p>Withdraw your earnings through PayPal, crypto, gift cards, or bank transfer. No minimum payout required!</p>
-                    <div class="step-reward">Instant payouts available</div>
+                    <p>Withdraw your earnings through PayPal, crypto, gift cards, or bank transfer once you reach the $10 minimum withdrawal.</p>
+                    <div class="step-reward">$10 minimum withdrawal</div>
                 </div>
             </div>
         </div>
@@ -703,14 +828,14 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
    <section id="payouts" class="payout-methods">
        <div class="container">
            <h2 class="section-title">Flexible Payout Options</h2>
-           <p class="section-subtitle">Choose how you want to receive your earnings</p>
+           <p class="section-subtitle">Choose how you want to receive your earnings &mdash; $10 minimum withdrawal on every method</p>
 
            <div class="payout-grid">
                <div class="payout-card">
                    <div class="popular-badge">Most Popular</div>
                    <div class="payout-icon">💳</div>
                    <h3>PayPal</h3>
-                   <div class="payout-min">Min: $1.00</div>
+                   <div class="payout-min">Min: $10.00</div>
                </div>
 
                <div class="payout-card">
@@ -722,25 +847,25 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
                <div class="payout-card">
                    <div class="payout-icon">₿</div>
                    <h3>Bitcoin</h3>
-                   <div class="payout-min">Min: $5.00</div>
+                   <div class="payout-min">Min: $10.00</div>
                </div>
 
                <div class="payout-card">
                    <div class="payout-icon">🎁</div>
                    <h3>Gift Cards</h3>
-                   <div class="payout-min">Min: $2.00</div>
+                   <div class="payout-min">Min: $10.00</div>
                </div>
 
                <div class="payout-card">
                    <div class="payout-icon">💎</div>
                    <h3>Ethereum</h3>
-                   <div class="payout-min">Min: $5.00</div>
+                   <div class="payout-min">Min: $10.00</div>
                </div>
 
                <div class="payout-card">
                    <div class="payout-icon">🌟</div>
                    <h3>Platform Credits</h3>
-                   <div class="payout-min">Min: $0.50</div>
+                   <div class="payout-min">Min: $10.00</div>
                </div>
            </div>
        </div>
@@ -778,7 +903,7 @@ nav>div{max-width:1200px;margin:0 auto;display:flex;justify-content:space-betwee
                        <span class="faq-icon">+</span>
                    </button>
                    <div class="faq-answer">
-                       <p>Instant payouts are available for PayPal and crypto payments with no minimum threshold. Bank transfers typically take 1-3 business days. You can request payouts anytime once you have earnings in your account.</p>
+                       <p>Instant payouts are available for PayPal and crypto payments. Bank transfers typically take 1-3 business days. The minimum withdrawal is $10 for every payout method, and you can request a payout anytime once your balance reaches $10.</p>
                    </div>
                </div>
 
@@ -1054,14 +1179,7 @@ function initAnimations() {
        });
    });
 
-   // Hero image floating animation
-   gsap.to('.floating', {
-       y: -20,
-       duration: 3,
-       ease: "power2.inOut",
-       yoyo: true,
-       repeat: -1
-   });
+   initHeroVisual();
 
    // Glowing effect for CTA buttons
    gsap.utils.toArray('.cta').forEach(button => {
@@ -1080,6 +1198,183 @@ function initAnimations() {
                duration: 0.3
            });
        });
+   });
+}
+
+// Hero scene: search → rank #1 → task paid → balance fills to the $10 minimum → withdraw
+function initHeroVisual() {
+   const root = document.getElementById('heroVisual');
+   if (!root) return;
+   const $ = id => document.getElementById(id);
+   const stage = $('hvStage'), search = $('hvSearch'), query = $('hvQuery'), caret = $('hvCaret');
+   const target = $('hvTarget'), up = $('hvUp'), cursor = $('hvCursor'), ripple = $('hvRipple');
+   const reward = $('hvReward'), wallet = $('hvWallet'), balanceEl = $('hvBalance');
+   const fill = $('hvFill'), remain = $('hvRemain'), withdrawBtn = $('hvWithdraw');
+   const others = [...root.querySelectorAll('.hv-row:not(.hv-target)')];
+   const chips = root.querySelectorAll('.hv-chip');
+   const MIN_WITHDRAW = 10, ROW = 50;
+   // Four tasks that add up to exactly the $10 minimum withdrawal
+   const TASKS = [
+       { kw: 'best coffee shop near me', pay: 2.50 },
+       { kw: 'affordable seo services', pay: 1.75 },
+       { kw: 'running shoes for women', pay: 3.25 },
+       { kw: '24/7 emergency plumber', pay: 2.50 }
+   ];
+   const bal = { v: 0 };
+   let taskIndex = 0, current = null, visible = true;
+
+   function renderBalance() {
+       const v = Math.round(bal.v * 100) / 100;
+       balanceEl.textContent = v.toFixed(2);
+       const left = Math.max(0, MIN_WITHDRAW - v);
+       remain.textContent = left > 0.004 ? '$' + left.toFixed(2) + ' to go' : 'Ready to withdraw!';
+       gsap.set(fill, { scaleX: Math.min(v / MIN_WITHDRAW, 1) });
+   }
+
+   // Centre of an element in stage coordinates
+   function pt(el, ax = 0.5, ay = 0.5) {
+       const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+       return { x: r.left - s.left + r.width * ax, y: r.top - s.top + r.height * ay };
+   }
+
+   function placeRows() {
+       others.forEach((r, i) => gsap.set(r, { y: i * ROW }));
+       gsap.set(target, { y: 3 * ROW });
+   }
+
+   function flyCoins() {
+       const from = pt(target, 0.8), to = pt(balanceEl, 0.6);
+       for (let i = 0; i < 6; i++) {
+           const c = document.createElement('span');
+           c.className = 'hv-coin'; c.textContent = '$';
+           stage.appendChild(c);
+           gsap.set(c, { x: from.x, y: from.y, scale: 0 });
+           const tl = gsap.timeline({ delay: i * 0.07, onComplete: () => c.remove() });
+           tl.to(c, { scale: 1, duration: 0.2, ease: 'back.out(3)' })
+             .to(c, { x: to.x + gsap.utils.random(-10, 10), duration: 0.75, ease: 'power1.in' }, 0.1)
+             .to(c, { y: from.y - gsap.utils.random(40, 90), duration: 0.32, ease: 'power2.out' }, 0.1)
+             .to(c, { y: to.y, duration: 0.43, ease: 'power2.in' }, 0.42)
+             .to(c, { scale: 0.3, autoAlpha: 0, duration: 0.15 }, 0.8);
+       }
+   }
+
+   function confetti() {
+       const o = pt(withdrawBtn);
+       ['💸', '💵', '🎉', '💰', '✨', '💸', '💵', '✨'].forEach((e, i) => {
+           const c = document.createElement('span');
+           c.className = 'hv-confetti'; c.textContent = e;
+           stage.appendChild(c);
+           const ang = (-160 + i * 20) * Math.PI / 180, dist = gsap.utils.random(70, 130);
+           gsap.fromTo(c, { x: o.x - 10, y: o.y - 10, scale: 0.3, rotation: 0 }, {
+               x: o.x - 10 + Math.cos(ang) * dist, y: o.y - 10 + Math.sin(ang) * dist,
+               scale: 1, rotation: gsap.utils.random(-90, 90), duration: 0.9, ease: 'power3.out',
+               onComplete: () => gsap.to(c, { autoAlpha: 0, y: '+=30', duration: 0.4, onComplete: () => c.remove() })
+           });
+       });
+   }
+
+   function clickAt(tl, el) {
+       tl.to(cursor, { x: () => pt(el, 0.55).x, y: () => pt(el, 0.55).y, duration: 0.8, ease: 'power2.inOut' })
+         .to(cursor, { scale: 0.78, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: '0 0' })
+         .fromTo(ripple, { x: () => pt(el, 0.55).x, y: () => pt(el, 0.55).y, scale: 0.3, autoAlpha: 1 },
+                         { scale: 1.8, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, '<');
+   }
+
+   function cycle() {
+       const task = TASKS[taskIndex % TASKS.length];
+       taskIndex++;
+       const after = Math.round((bal.v + task.pay) * 100) / 100;
+       const tl = gsap.timeline({ onComplete: cycle, paused: !visible });
+       current = tl;
+
+       tl.add(() => { placeRows(); query.textContent = ''; reward.textContent = '✓ Task done +$' + task.pay.toFixed(2); })
+         .set(up, { autoAlpha: 0 })
+         .fromTo([...others, target], { autoAlpha: 0, x: -14 }, { autoAlpha: 1, x: 0, stagger: 0.06, duration: 0.4, ease: 'power2.out' })
+         .add(() => search.classList.add('focus'))
+         .to(query, { text: task.kw, duration: task.kw.length * 0.045, ease: 'none' })
+         .add(() => search.classList.remove('focus'), '+=0.25');
+
+       // The client's site climbs from #4 to #1, overtaking one competitor at a time
+       [2, 1, 0].forEach(pos => {
+           tl.to(target, { y: pos * ROW, duration: 0.45, ease: 'power3.inOut' }, '+=0.12')
+             .to(others[pos], { y: (pos + 1) * ROW, duration: 0.45, ease: 'power3.inOut' }, '<');
+       });
+       tl.fromTo(up, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.3 })
+         .fromTo(target, { boxShadow: '0 0 0 0 rgba(16,185,129,.55)' }, { boxShadow: '0 0 0 12px rgba(16,185,129,0)', duration: 0.8 }, '<');
+
+       // Partner clicks the result, gets paid, coins fly into the wallet
+       clickAt(tl, target);
+       tl.fromTo(reward, { x: () => pt(target, 0.55).x - 60, y: () => pt(target).y - 10, autoAlpha: 0, scale: 0.6 },
+                         { y: '-=42', autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' })
+         .add(flyCoins, '<')
+         .to(bal, { v: after, duration: 0.9, ease: 'power2.out', onUpdate: renderBalance }, '+=0.45')
+         .fromTo(wallet, { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, '<')
+         .to(reward, { autoAlpha: 0, y: '-=16', duration: 0.35 }, '<0.2');
+
+       if (after >= MIN_WITHDRAW) {
+           // $10 reached: withdraw unlocks and pays out
+           tl.add(() => withdrawBtn.classList.add('ready'))
+             .fromTo(withdrawBtn, { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' });
+           clickAt(tl, withdrawBtn);
+           tl.add(() => { withdrawBtn.textContent = 'Paid ✓'; confetti(); })
+             .to(bal, { v: 0, duration: 1, ease: 'power2.inOut', onUpdate: renderBalance }, '+=0.3')
+             .add(() => { withdrawBtn.textContent = 'Withdraw'; withdrawBtn.classList.remove('ready'); }, '+=0.6');
+       }
+
+       tl.to(cursor, { x: () => pt(stage, 0.78).x, y: () => pt(stage, 0.32).y, duration: 0.9, ease: 'power2.inOut' }, '+=0.2')
+         .to([...others, target], { autoAlpha: 0, x: 14, stagger: 0.04, duration: 0.3 }, '+=0.4')
+         .to(up, { autoAlpha: 0, duration: 0.2 }, '<');
+   }
+
+   renderBalance();
+   placeRows();
+
+   // Floating payout-method chips
+   const chipTweens = [...chips].map(chip => {
+       return gsap.to(chip, {
+           x: () => gsap.utils.random(-12, 12), y: () => gsap.utils.random(-16, 16),
+           rotation: () => gsap.utils.random(-12, 12),
+           duration: gsap.utils.random(2.4, 3.8), ease: 'sine.inOut',
+           repeat: -1, yoyo: true, repeatRefresh: true
+       });
+   });
+
+   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+       query.textContent = TASKS[0].kw;
+       gsap.set(target, { y: 0 });
+       others.forEach((r, i) => gsap.set(r, { y: (i + 1) * ROW }));
+       gsap.set(cursor, { autoAlpha: 0 });
+       chipTweens.forEach(t => t.kill());
+       bal.v = 7.5; renderBalance();
+       return;
+   }
+
+   gsap.to(caret, { autoAlpha: 0, duration: 0.5, repeat: -1, yoyo: true, ease: 'steps(1)' });
+
+   // Entrance
+   gsap.set([...others, target], { autoAlpha: 0 });
+   gsap.set(cursor, { x: () => pt(stage, 0.78).x, y: () => pt(stage, 0.32).y, autoAlpha: 0 });
+   gsap.timeline({ onComplete: cycle })
+       .from('.hv-glow', { scale: 0.4, autoAlpha: 0, duration: 1.2, ease: 'power2.out' })
+       .from('.hv-browser', { y: 50, rotationX: 14, autoAlpha: 0, duration: 1, ease: 'power3.out' }, 0.1)
+       .from(wallet, { x: 60, y: 20, rotation: 6, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.4)' }, 0.35)
+       .from(chips, { scale: 0, autoAlpha: 0, stagger: 0.08, duration: 0.5, ease: 'back.out(2.5)' }, 0.5)
+       .to(cursor, { autoAlpha: 1, duration: 0.3 }, 0.9);
+
+   // 3D tilt following the pointer (desktop only)
+   if (window.matchMedia('(pointer: fine)').matches) {
+       const rx = gsap.quickTo(stage, 'rotationX', { duration: 0.8, ease: 'power3.out' });
+       const ry = gsap.quickTo(stage, 'rotationY', { duration: 0.8, ease: 'power3.out' });
+       document.querySelector('.hero').addEventListener('mousemove', e => {
+           ry((e.clientX / window.innerWidth - 0.5) * 8);
+           rx((e.clientY / window.innerHeight - 0.5) * -6);
+       });
+   }
+
+   // Pause the loop while the hero is off screen
+   ScrollTrigger.create({
+       trigger: root, start: 'top bottom', end: 'bottom top',
+       onToggle: self => { visible = self.isActive; if (current) current.paused(!visible); }
    });
 }
 
